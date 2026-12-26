@@ -15,7 +15,6 @@ const cors = require('cors')
 const PORT = process.env.PORT || 8081;
 const HOST = process.env.HOST || 'localhost';
 
-const API_KEY = process.env.CLIENT_ID || '9a6e05eaccedd9aa6080a02b75caefa9';
 const CONFIG = JSON.parse(process.env.CONFIG || '{}');
 
 const app = express();
@@ -27,10 +26,9 @@ const notion_token = process.env.NOTION_ACCESS_TOKEN || ''
 const myCache = new NodeCache({ stdTTL: 3600, checkperiod: 600 } );
 const notion = new Client({ auth: notion_token });
 
-app.get('/spotify', async (req, res) => {
+app.get('/spotify', (req, res) => {
   res.setHeader("Access-Control-Allow-Origin", "*");
-  const body = await axios.get('http://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=arora_aditya&api_key=' + API_KEY + '&format=json');
-  res.send(body.data.recenttracks.track[0]);
+  res.status(410).json({ error: 'Deprecated: Last.fm listening activity endpoint has been retired.' });
 })
 
 const getPage = async (pageId) => {
